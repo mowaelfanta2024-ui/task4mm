@@ -1,245 +1,78 @@
 import 'package:flutter/material.dart';
 
-class Screen1 extends StatelessWidget {
-  const Screen1({super.key});
+class screen1 extends StatelessWidget {
+   screen1({super.key});
+
+  final List<String> filters = ["All",
+    "Unread",
+    "Groups",
+    "Friends",
+    "College",
+    "Family",
+    "Community",
+  ];
+
+
+
+
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          title: Text(
-            "Mini Store",
-            style: TextStyle(color: Colors.white, fontSize: 30),
-          ),
-          centerTitle: true,
-          leading: Icon(Icons.shopping_cart, color: Colors.white),
-          backgroundColor: Color(0xFF2B547E),
-        ),
-        body: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-              Container(
-              width: 600,
-              height: 120,
-              decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 226, 223, 223),
-                borderRadius: BorderRadius.circular(40),
-                border: Border.all(width: 3, color: Colors.white),
-              ),
-              child: Row(
-                children: [
-                  Text("📱", style: TextStyle(fontSize: 75)),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(height: 25),
-                      Text(
-                        "Smart phone",
-                        style: TextStyle(fontSize: 15, fontWeight: .bold),
-                      ),
-                      Container(height: 25),
-                      Text(
-                        "\$900",
-                        style: TextStyle(fontSize: 15, fontWeight: .bold),
-                      ),
-                    ],
-                  ),
-                  Text("", style: TextStyle(fontSize: 15, fontWeight: .bold)),
-                  Spacer(),
-                  Container(
-                    width: 120,
-                    height: 40,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: Color(0xFF2B547E),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Center(
-                      child: Text(
-                        "Added to card",
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: Colors.white,
-                          fontWeight: .bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              width: 600,
-              height: 120,
-              decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 226, 223, 223),
-                borderRadius: BorderRadius.circular(40),
-                border: Border.all(width: 3, color: Colors.white),
-              ),
-              child: Row(
-                children: [
-                  Text("💻", style: TextStyle(fontSize: 75)),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(height: 25),
-                      Text("Laptop", style: TextStyle(fontWeight: .bold)),
-                      Container(height: 25),
-                      Text("\$5000", style: TextStyle(fontWeight: .bold)),
-                    ],
-                  ),
-                  Spacer(),
-                  Container(
-                    width: 120,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: Color(0xFF2B547E),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Center(
-                      child: Text(
-                        "Added to card",
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: Colors.white,
-                          fontWeight: .bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              )),
-            Container(
-              width: 600,
-              height: 120,
-              decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 226, 223, 223),
-                borderRadius: BorderRadius.circular(40),
-                border: Border.all(width: 3, color: Colors.white),
-              ),
-              child: Row(
-                children: [
-                  Text("🖨", style: TextStyle(fontSize: 75)),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(height: 25),
-                      Text("printer", style: TextStyle(fontWeight: .bold)),
-                      Container(height: 25),
-                      Text("\$3400", style: TextStyle(fontWeight: .bold)),
-                    ],
-                  ),
-                  Spacer(),
-                  Container(
-                    width: 120,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: Color(0xFF2B547E),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Center(
-                      child: Text(
-                        "Added to card",
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: Colors.white,
-                          fontWeight: .bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              width: 600,
-              height: 120,
-              decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 226, 223, 223),
-                borderRadius: BorderRadius.circular(40),
-                border: Border.all(width: 3, color: Colors.white),
-              ),
-              child: Row(
-                children: [
-                  Text("🎧", style: TextStyle(fontSize: 75)),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(height: 25),
-                      Text("Head phone", style: TextStyle(fontWeight: .bold)),
-                      Container(height: 25),
-                      Text("\$800", style: TextStyle(fontWeight: .bold)),
-                    ],
-                  ),
-                  Spacer(),
-                  Container(
-                    width: 120,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: Color(0xFF2B547E),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
+      appBar: AppBar(
+        title: Text("WhatsApp"),
+        actions: [
+          Icon(Icons.search),
+          SizedBox(width: 10),
+          Icon(Icons.more_vert),
+          SizedBox(width: 10),
+        ],
+        backgroundColor: Colors.green,
+      ),
 
-                    child: Center(
-                      child: Text(
-                        "Added to card",
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: Colors.white,
-                          fontWeight: .bold,
-                        ),
-                      ),
+      body: Column(
+        children: [
+          SizedBox(
+            height: 50,
+            child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: filters.length,
+                itemBuilder: (context, index) {
+                  return Container(
+                    margin: EdgeInsets.all(6),
+                    padding: EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: index == 0 ? Colors.green[100]  :  Colors.grey[300],
+                      borderRadius: BorderRadius.circular(20),
+
                     ),
-                  ),
-                ],
+                    child: Text(filters[index]),
+                  );
+
+                }
+            ),
+          ),
+          Expanded(
+              child: ListView.builder(
+                  itemCount: 20,
+                  itemBuilder: (context, index) {
+                    return ListTile(
+                      leading: CircleAvatar(backgroundImage: AssetImage("assets/images/image1.png"),),
+                      title: Text("Mohamed Wael"),
+                      subtitle: Text("صلي على النبي"),
+                      trailing: Text("3:23 pm"),
+
+
+
+                    );
+                  }
               ),
-            ),
-            Container(
-                width: 600,
-                height: 120,
-                decoration: BoxDecoration(
-                  color: const Color.fromARGB(255, 226, 223, 223),
-                  borderRadius: BorderRadius.circular(40),
-                  border: Border.all(width: 3, color: Colors.white),
-                ),
-                child: Row(
-                    children: [
-                    Text("📷", style: TextStyle(fontSize: 75)),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(height: 25),
-                    Text("camera", style: TextStyle(fontWeight: .bold)),
-                    Container(height: 25),
-                    Text("\$800", style: TextStyle(fontWeight: .bold)),
-                  ],
-                ),
-                Spacer(),
-                Container(width: 120,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: Color(0xFF2B547E),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Center(
-                    child: Text(
-                      "Added to card",
-                      style: TextStyle(
-                        fontSize: 15,
-                        color: Colors.white,
-                        fontWeight: .bold,
-                      ),
-                    ),
-                  ),
-                ),
-                    ],
-                ),
-            ),
-              ],
-            ),
-        ),
+          )
+        ],
+      ),
+      floatingActionButton: FloatingActionButton(onPressed: () {}, backgroundColor: Colors.green,
+      child:Icon(Icons.chat, color: Colors.white70,),
+      ),
     );
   }
 }

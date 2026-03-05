@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:task4mm/screen1.dart';
+import 'package:task4mm/screen2.dart';
 
 void main(){
   runApp(MyApp());
 }
+
+
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -11,7 +14,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Screen1(),
+      debugShowCheckedModeBanner: false,
+      home:Screen2(),
     );
   }
 }
